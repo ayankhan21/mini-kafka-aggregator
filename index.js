@@ -7,6 +7,9 @@ app.use(express.json());
 // CORS for React dashboard
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
 });
 
@@ -48,7 +51,7 @@ async function pollConsumers() {
 }
 
 // Start polling loop
-setInterval(pollConsumers, 2000);
+setInterval(pollConsumers, 500);
 pollConsumers(); // immediate first poll
 
 // SSE endpoint — dashboard connects here
